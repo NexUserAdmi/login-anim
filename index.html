@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Animado - Logo X</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .character-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 45px 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        /* Botón para mostrar/ocultar contraseña */
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 38px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+            color: #666;
+            font-size: 20px;
+            width: auto;
+            transition: color 0.3s;
+        }
+
+        .toggle-password:hover {
+            color: #667eea;
+            transform: none;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-2px);
+        }
+
+        button[type="submit"]:active {
+            transform: translateY(0);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        /* Transiciones suaves para el SVG */
+        #leftPupil, #rightPupil {
+            transition: cx 0.1s ease, cy 0.1s ease, r 0.3s ease;
+        }
+
+        #leftEye ellipse, #rightEye ellipse {
+            transition: rx 0.3s ease, ry 0.3s ease;
+        }
+
+        #mouth {
+            transition: d 0.3s ease, fill-opacity 0.3s ease;
+        }
+
+        #logoX {
+            transition: transform 0.3s ease;
+        }
+
+        #face {
+            transition: transform 0.15s ease;
+        }
+
+        #leftEyebrow, #rightEyebrow {
+            transition: all 0.2s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2>Iniciar Sesión</h2>
+        
+        <div class="character-container">
+            <svg id="character" width="250" height="250" viewBox="0 0 250 250">
+                <!-- Logo con 4 pétalos -->
+                <g id="logoX">
+                    <!-- Hoja superior izquierda -->
+                    <path d="M 125 125 L 125 110 C 100 65, 75 45, 30 40 C 75 145, 110 145, 125 125 Z" fill="#a4d65e"/>
+                    <!-- Hoja superior derecha -->
+                    <path d="M 125 125 L 125 110 C 150 65, 175 45, 220 40 C 175 145, 140 145, 125 125 Z" fill="#a4d65e"/>
+                    <!-- Hoja inferior izquierda -->
+                    <path d="M 125 125 L 125 140 C 100 185, 75 205, 30 210 C 75 105, 110 105, 125 125 Z" fill="#52b043"/>
+                    <!-- Hoja inferior derecha -->
+                    <path d="M 125 125 L 125 140 C 150 185, 175 205, 220 210 C 175 105, 140 105, 125 125 Z" fill="#52b043"/>
+
+                    <!-- Zona central (superposición tipo lente) -->
+                    <path d="M 83 125 Q 125 93 167 125 Q 125 157 83 125 Z" fill="#3d8b32" fill-opacity="1" />
+                </g>
+
+                <g id="face">
+                    <!-- Cejas -->
+                    <line id="leftEyebrow" x1="95" y1="85" x2="105" y2="83" stroke="#1a5928" stroke-width="2.5" stroke-linecap="round"/>
+                    <line id="rightEyebrow" x1="145" y1="83" x2="155" y2="85" stroke="#1a5928" stroke-width="2.5" stroke-linecap="round"/>
+                    
+                    <!-- Ojo izquierdo -->
+                    <g id="leftEye">
+                        <ellipse id="leftEyeOuter" cx="100" cy="95" rx="8" ry="12" fill="#a4d65e" stroke="#1a5928" stroke-width="1.5"/>
+                        <ellipse id="leftEyeWhite" cx="100" cy="95" rx="6" ry="10" fill="white"/>
+                        <circle id="leftPupil" cx="100" cy="95" r="4" fill="#1a5928"/>
+                    </g>
+                    <!-- Ojo derecho -->
+                    <g id="rightEye">
+                        <ellipse id="rightEyeOuter" cx="150" cy="95" rx="8" ry="12" fill="#a4d65e" stroke="#1a5928" stroke-width="1.5"/>
+                        <ellipse id="rightEyeWhite" cx="150" cy="95" rx="6" ry="10" fill="white"/>
+                        <circle id="rightPupil" cx="150" cy="95" r="4" fill="#1a5928"/>
+                    </g>
+                    <!-- Boca -->
+                    <path id="mouth" d="M 105 115 Q 125 122 145 115" stroke="#1a5928" stroke-width="2.5" fill="#2d4a1f" fill-opacity="0" stroke-linecap="round"/>
+                </g>
+            </svg>
+        </div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">Usuario</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Contraseña</label>
+                <input type="password" id="password" name="password" required>
+                <button type="button" class="toggle-password" id="togglePassword">
+                    👁️
+                </button>
+            </div>
+            
+            <button type="submit">Ingresar</button>
+        </form>
+    </div>
+
+    <script>
+        // Elementos del SVG
+        const character = document.getElementById('character');
+        const leftPupil = document.getElementById('leftPupil');
+        const rightPupil = document.getElementById('rightPupil');
+        const leftEyeOuter = document.getElementById('leftEyeOuter');
+        const rightEyeOuter = document.getElementById('rightEyeOuter');
+        const leftEyeWhite = document.getElementById('leftEyeWhite');
+        const rightEyeWhite = document.getElementById('rightEyeWhite');
+        const mouth = document.getElementById('mouth');
+        const logoX = document.getElementById('logoX');
+        const face = document.getElementById('face');
+        const leftEyebrow = document.getElementById('leftEyebrow');
+        const rightEyebrow = document.getElementById('rightEyebrow');
+        
+        // Elementos del formulario
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const loginForm = document.getElementById('loginForm');
+        const togglePassword = document.getElementById('togglePassword');
+
+        let isTypingUsername = false;
+        let isTypingPassword = false;
+        let isPasswordVisible = false;
+
+        // Función para mover los ojos siguiendo el mouse
+        function followMouse(e) {
+            console.log("followMouse");
+            if (isTypingUsername || isTypingPassword) return;
+
+            const rect = character.getBoundingClientRect();
+            const characterCenterX = rect.left + rect.width / 2;
+            const characterCenterY = rect.top + rect.height / 2 - 20;
+
+            const angle = Math.atan2(e.clientY - characterCenterY, e.clientX - characterCenterX);
+            const distance = Math.min(3, Math.hypot(e.clientX - characterCenterX, e.clientY - characterCenterY) / 60);
+
+            const pupilX = Math.cos(angle) * distance;
+            const pupilY = Math.sin(angle) * distance;
+
+            leftPupil.setAttribute('cx', 100 + pupilX);
+            leftPupil.setAttribute('cy', 95 + pupilY);
+            rightPupil.setAttribute('cx', 150 + pupilX);
+            rightPupil.setAttribute('cy', 95 + pupilY);
+        }
+
+        // Mirar al campo de usuario
+        function lookAtUsername() {
+            console.log("lookAtUsername");
+            isTypingUsername = true;
+            leftPupil.setAttribute('cx', '100');
+            leftPupil.setAttribute('cy', '100');
+            rightPupil.setAttribute('cx', '150');
+            rightPupil.setAttribute('cy', '100');
+            mouth.setAttribute('d', 'M 105 115 Q 125 120 145 115');
+        }
+
+        // Cerrar los ojos (contraseña)
+        function closeEyes() {
+            console.log("closeEyes");
+            isTypingPassword = true;
+            isTypingUsername = false;
+            
+            // Cerrar ojos (cejas hacia abajo)
+            // leftEyebrow.setAttribute('y1', '90');
+            // leftEyebrow.setAttribute('y2', '92');
+            // rightEyebrow.setAttribute('y1', '92');
+            // rightEyebrow.setAttribute('y2', '90');
+            leftPupil.setAttribute('cx', '100');
+            leftPupil.setAttribute('cy', '90');
+            rightPupil.setAttribute('cx', '150');
+            rightPupil.setAttribute('cy', '90');
+            
+            mouth.setAttribute('d', 'M 105 118 Q 125 123 145 118');
+        }
+
+        // Revelar contraseña - ojos sorprendidos
+        function surprisedEyes() {
+            console.log("surprisedEyes");
+            // Agrandar pupilas
+            leftPupil.setAttribute('r', '6');
+            rightPupil.setAttribute('r', '6');
+            
+            // Agrandar ojos
+            leftEyeOuter.setAttribute('rx', '10');
+            leftEyeOuter.setAttribute('ry', '14');
+            rightEyeOuter.setAttribute('rx', '10');
+            rightEyeOuter.setAttribute('ry', '14');
+            leftEyeWhite.setAttribute('rx', '8');
+            leftEyeWhite.setAttribute('ry', '12');
+            rightEyeWhite.setAttribute('rx', '8');
+            rightEyeWhite.setAttribute('ry', '12');
+            
+            // Cejas levantadas
+            leftEyebrow.setAttribute('y1', '80');
+            leftEyebrow.setAttribute('y2', '78');
+            rightEyebrow.setAttribute('y1', '78');
+            rightEyebrow.setAttribute('y2', '80');
+            
+            // Boca abierta en forma de O grande
+            mouth.setAttribute('d', 'M 118 115 Q 115 125 125 128 Q 135 125 132 115 Q 125 112 118 115 Z');
+            mouth.style.fillOpacity = '0.8';
+        }
+
+        // Estado normal
+        function normalState() {
+            console.log("normalState");
+            isTypingUsername = false;
+            isTypingPassword = false;
+            
+            leftPupil.setAttribute('cx', '100');
+            leftPupil.setAttribute('cy', '95');
+            rightPupil.setAttribute('cx', '150');
+            rightPupil.setAttribute('cy', '95');
+            leftPupil.setAttribute('r', '4');
+            rightPupil.setAttribute('r', '4');
+            
+            // Ojos tamaño normal
+            leftEyeOuter.setAttribute('rx', '8');
+            leftEyeOuter.setAttribute('ry', '12');
+            rightEyeOuter.setAttribute('rx', '8');
+            rightEyeOuter.setAttribute('ry', '12');
+            leftEyeWhite.setAttribute('rx', '6');
+            leftEyeWhite.setAttribute('ry', '10');
+            rightEyeWhite.setAttribute('rx', '6');
+            rightEyeWhite.setAttribute('ry', '10');
+            
+            // Cejas normales
+            leftEyebrow.setAttribute('y1', '85');
+            leftEyebrow.setAttribute('y2', '83');
+            rightEyebrow.setAttribute('y1', '83');
+            rightEyebrow.setAttribute('y2', '85');
+            
+            mouth.setAttribute('d', 'M 105 115 Q 125 122 145 115');
+            mouth.style.fillOpacity = '0';
+        }
+
+        // Animación de "NO"
+        function shakeHead() {
+            console.log("shakeHead");
+            let shakes = 0;
+            const shakeAnimation = setInterval(() => {
+                if (shakes % 2 === 0) {
+                    // Mover todo hacia la izquierda
+                    logoX.setAttribute('transform', 'translate(-6, 0)');
+                    face.setAttribute('transform', 'translate(-6, 0)');
+                } else {
+                    // Mover todo hacia la derecha
+                    logoX.setAttribute('transform', 'translate(6, 0)');
+                    face.setAttribute('transform', 'translate(6, 0)');
+                }
+                shakes++;
+                if (shakes >= 6) {
+                    clearInterval(shakeAnimation);
+                    logoX.setAttribute('transform', 'translate(0, 0)');
+                    face.setAttribute('transform', 'translate(0, 0)');
+                    
+                    // Volver a normal después de un momento
+                    setTimeout(() => {
+                        normalState();
+                    }, 500);
+                }
+            }, 150);
+
+            // Expresión de disgusto/negación
+            // Boca hacia abajo (triste)
+            mouth.setAttribute('d', 'M 105 120 Q 125 115 145 120');
+            
+            // Cejas preocupadas/molestas
+            leftEyebrow.setAttribute('y1', '88');
+            leftEyebrow.setAttribute('y2', '82');
+            rightEyebrow.setAttribute('y1', '82');
+            rightEyebrow.setAttribute('y2', '88');
+            
+            // Pupilas mirando hacia el usuario (al frente)
+            leftPupil.setAttribute('cx', '100');
+            leftPupil.setAttribute('cy', '95');
+            rightPupil.setAttribute('cx', '150');
+            rightPupil.setAttribute('cy', '95');
+        }
+
+        // Toggle mostrar/ocultar contraseña
+        togglePassword.addEventListener('click', () => {
+            isPasswordVisible = !isPasswordVisible;
+            
+            if (isPasswordVisible) {
+                passwordInput.type = 'text';
+                togglePassword.textContent = '🙈';
+                surprisedEyes();
+            } else {
+                passwordInput.type = 'password';
+                togglePassword.textContent = '👁️';
+                if (document.activeElement === passwordInput) {
+                    closeEyes();
+                } else {
+                    normalState();
+                }
+            }
+        });
+
+        // Event Listeners
+        document.addEventListener('mousemove', followMouse);
+        
+        usernameInput.addEventListener('focus', lookAtUsername);
+        usernameInput.addEventListener('blur', normalState);
+        
+        passwordInput.addEventListener('focus', () => {
+            if (!isPasswordVisible) {
+                closeEyes();
+            }
+        });
+        
+        passwordInput.addEventListener('blur', () => {
+            if (!isPasswordVisible) {
+                normalState();
+            }
+        });
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            shakeHead();
+            
+            // Simular error de login
+            setTimeout(() => {
+                //alert('¡Ejemplo de login! El logo dice "NO"');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
